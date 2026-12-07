@@ -2,9 +2,6 @@
    SOQ - Нэрж Гэр Ахуй · simple, dark, phone-first
    ========================================================= */
 @font-face { font-family: "Irina";   src: url("../fonts/irina.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "IsoMN";   src: url("../fonts/isocpeur-mn.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "IsoMN";   src: url("../fonts/isocpeur-mn-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
-@font-face { font-family: "Quadrat"; src: url("../fonts/quadrat.woff2") format("woff2"); font-display: swap; }
 
 :root{
   --bg:#0a0a0a; --card:#121212; --line:#222; --line2:#2e2e2e;
@@ -12,13 +9,9 @@
   --ease:cubic-bezier(.22,1,.36,1);
   --pad:clamp(16px,4vw,48px);
   --bar-h:0px;
-  --display:"Irina","IsoMN",sans-serif; --body:"IsoMN",sans-serif;
+  --display:"Irina",sans-serif; --body:"Irina",sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
-/* font presets (temporary) */
-html[data-font="irina"]  { --display:"Irina","IsoMN",sans-serif; }
-html[data-font="iso"]    { --display:"IsoMN",sans-serif; }
-html[data-font="quadrat"]{ --display:"Quadrat","IsoMN",sans-serif; }
 
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -114,8 +107,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.05}
 .phone-big{font-family:var(--display);font-size:clamp(48px,13vw,120px);line-height:1;color:var(--ink);display:inline-block}
 .contact-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px var(--pad) calc(20px + var(--bar-h) + var(--safe-b));border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.font-pick{display:flex;align-items:center;gap:8px}
-.font-pick select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:6px 8px}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:12px;font-size:16px;white-space:nowrap;transition:background .2s,border-color .2s}

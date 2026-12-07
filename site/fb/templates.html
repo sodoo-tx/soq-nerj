@@ -7,10 +7,7 @@
 <title>SOQ - Нэрж Гэр Ахуй — Facebook пост загвар</title>
 <style>
 @font-face{font-family:"Irina";src:url("../fonts/irina.woff2") format("woff2")}
-@font-face{font-family:"IsoMN";src:url("../fonts/isocpeur-mn.woff2") format("woff2")}
-@font-face{font-family:"IsoMN";src:url("../fonts/isocpeur-mn-italic.woff2") format("woff2");font-style:italic}
-@font-face{font-family:"Quadrat";src:url("../fonts/quadrat.woff2") format("woff2")}
-:root{--bg:#0a0a0a;--ink:#ece8e1;--muted:#7d7872;--accent:#d08a5e;--laser:#ff5a1f;--line:#262626;--d:"Irina","IsoMN";--b:"IsoMN"}
+:root{--bg:#0a0a0a;--ink:#ece8e1;--muted:#7d7872;--accent:#d08a5e;--laser:#ff5a1f;--line:#262626;--d:"Irina";--b:"Irina"}
 *{box-sizing:border-box}
 body{margin:0;background:#050505;color:var(--ink);font-family:var(--b);letter-spacing:.01em}
 /* ---- editor UI ---- */
@@ -132,9 +129,7 @@ body.clean .scaler{transform:none!important}
       <select id="s"><option value="1080">1080 × 1080 (дөрвөлжин)</option><option value="1350">1080 × 1350 (босоо, илүү харагдана)</option></select>
     </label>
     <label>Гарчиг (заавал биш) <input id="hl" placeholder="Автоматаар"></label>
-    <label>Фонт
-      <select id="f"><option value="irina">Irina</option><option value="iso">ISOCPEUR MON</option><option value="quadrat">Quadrat</option></select>
-    </label>
+    <select id="f" hidden><option value="irina">Irina</option></select>
     <p class="hint">PNG болгох: <code>tools/export_posts.ps1</code> ажиллуулна, эсвэл энэ холбоосыг нээгээд screenshot авна:<br><a id="cleanLink" style="color:var(--accent);word-break:break-all"></a></p>
     <p class="hint">Тайлбар (caption) бичвэрүүд: <code>marketing/fb-captions.md</code></p>
   </div>
@@ -151,7 +146,7 @@ const ART = {
   knife:`<svg class="art" viewBox="0 0 220 120"><path d="M20 70c40-34 100-52 180-50-20 26-60 46-112 52z"/><path d="M88 72l-10 22c-4 8-14 12-24 10l-20-4c-8-2-10-10-4-16l18-18"/><circle cx="54" cy="88" r="9"/><path d="M70 60l40-10"/></svg>`,
   ger:`<svg class="art" viewBox="0 0 200 140"><path d="M30 70l70-40 70 40"/><path d="M30 70v50h140V70"/><path d="M88 34h24"/><path d="M88 120V88h24v32"/><path d="M30 90l20 10 20-10 20 10M110 100l20-10 20 10 20-10"/></svg>`
 };
-const FONTS = { irina:['"Irina","IsoMN"','"IsoMN"'], iso:['"IsoMN"','"IsoMN"'], quadrat:['"Quadrat","IsoMN"','"IsoMN"'] };
+const FONTS = { irina:['"Irina"','"Irina"'] };
 
 $("#p").innerHTML = D.products.map(p => `<option value="${p.id}">${p.code} · ${p.name}${p.status==="soon"?" (удахгүй)":""}</option>`).join("");
 ["t","s","f"].forEach(k => { if (q.get(k)) $("#"+k).value = q.get(k); });
@@ -168,7 +163,7 @@ const head = (r) => { r = (r || "").replace(/^([HTC]\d\d)/, "<b>$1</b>"); return
 function render() {
   const t = $("#t").value, s = $("#s").value, hl = $("#hl").value.trim();
   let p = D.products.find(x => x.id === $("#p").value);
-  const [fd, fb] = FONTS[$("#f").value];
+  const [fd, fb] = FONTS.irina;
   document.documentElement.style.setProperty("--d", fd); document.documentElement.style.setProperty("--b", fb);
   // template/product compatibility
   if (t === "soon" && p.status !== "soon") p = D.products.find(x => x.status === "soon");

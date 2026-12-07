@@ -23,12 +23,6 @@ window.NERJ = {
     facebook: "",          // жишээ: "https://facebook.com/nerj.mn"
     messenger: "",         // жишээ: "nerj.mn"  → m.me/nerj.mn
     currency: "₮",
-    defaultFont: "irina",  // "irina" | "iso" | "quadrat"
-    fonts: [
-      { id: "irina",   label: "IRINA" },
-      { id: "iso",     label: "ISOCPEUR" },
-      { id: "quadrat", label: "QUADRAT" }
-    ]
   },
 
   categories: [

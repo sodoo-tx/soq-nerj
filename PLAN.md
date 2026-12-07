@@ -32,11 +32,7 @@
 | Accent (copper, from the soap dish) | `#D08A5E` |
 | Accent 2 (laser) | `#FF5A1F` (used only for the laser line and sparks) |
 
-**Type (switchable for now, from the floating `Aa` button; the choice is saved):**
-- `IRINA` preset: Mogul Irina for display (all caps), ISOCPEUR MON for body
-- `ISOCPEUR` preset: ISOCPEUR MON everywhere (the SolidWorks drawing look)
-- `QUADRAT` preset: Mogul QuadratGrotesk for display, ISOCPEUR MON for body (bonus)
-→ Once you choose, delete the other presets in `css/style.css` (`[data-font=…]`) and in `config.fonts` in `js/products.js`.
+**Type:** Mogul Irina for all text (site and FB templates).
 
 **Product photo standard** (matches your soap-dish studio render): 1216×832, dark seamless studio backdrop (generated with ComfyUI Z-Image-Turbo), product cut out with ComfyUI BiRefNet, fitted into the same box, floating, with a soft contact shadow. Pipeline: `tools/comfy/*.json`, then `tools/standardize.py`.
 
@@ -137,6 +133,6 @@ marketing/
 ## 7. Open items for you
 - [ ] Real prices (placeholders now) and which items are negotiable
 - [ ] FB page URL / Messenger username → `config` in `js/products.js`
-- [ ] Choose one font preset
+- [x] Font: Mogul Irina only
 - [ ] **Font licensing**: Mogul / ISOCPEUR MON fonts are embedded in a public site. Check their license allows web embedding.
 - [ ] Real kids-toy renders when ready (replace the teaser line art)

@@ -17,13 +17,6 @@
     (C.facebook ? `<a class="btn btn-ghost" href="${C.facebook}" target="_blank" rel="noopener">Facebook</a>` : "") +
     (C.messenger ? `<a class="btn btn-ghost" href="https://m.me/${C.messenger}" target="_blank" rel="noopener">Messenger</a>` : "");
 
-  /* ---------- font picker (temporary) ---------- */
-  const pick = $("#fontPick");
-  pick.innerHTML = C.fonts.map(f => `<option value="${f.id}">${f.label}</option>`).join("");
-  const setFont = id => { document.documentElement.dataset.font = id; pick.value = id; localStorage.setItem("soq-font", id); };
-  pick.onchange = () => setFont(pick.value);
-  setFont(localStorage.getItem("soq-font") || C.defaultFont);
-
   /* ---------- helpers ---------- */
   const tags = p => {
     if (p.status === "soon") return `<span class="tag tag-soon">Тун удахгүй</span>`;
