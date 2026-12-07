@@ -26,7 +26,7 @@ SHADOW_Y = 676                 # floor line (light pool of the backdrop)
 JOBS = {
     # output name = CODE-slug (code matches site/js/products.js)
     "H01-soap-sink":           "nerj_cut_soap_sink_00002_.png",
-    "H03-soap-set":    "nerj_cut_soap_sponge_00001_.png",
+    "H01-soap-sink-2":    "nerj_cut_soap_sponge_00001_.png",
     "H02-soap-wall":           "nerj_cut_soap_wall_00001__clean.png",
     "C01-bankhar":      "nerj_cut_custom_bankhar_00001__clean.png",
     "C02-horse":        "nerj_cut_custom_horse_00001_.png",

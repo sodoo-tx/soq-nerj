@@ -51,7 +51,7 @@ window.NERJ = {
       status: "available",
       img: "img/products/H01-soap-sink.webp",
       cut: "img/products/H01-soap-sink-cut.webp",
-      gallery: ["img/products/H03-soap-set.webp", "img/gallery/soap-sink-ledge.webp", "img/gallery/soap-sink-sponge-life.webp"],
+      gallery: ["img/products/H01-soap-sink-2.webp", "img/gallery/soap-sink-ledge.webp", "img/gallery/soap-sink-sponge-life.webp"],
       desc: "Угаалтуурын ирмэг дээр шууд суудаг, ус нь сувгаар урсаж гоожно. Өрөмдөх, наах шаардлагагүй.",
       specs: { "Материал": "Зэвэрдэггүй ган 1 мм", "Өнгөлгөө": "Зэс (брашлсан)", "Хэмжээ": "≈ 18 × 9 см" },
       options: [
@@ -80,22 +80,6 @@ window.NERJ = {
         { label: "Боолтны байршил", values: ["Төвд", "Зүүн", "Баруун", "2 боолт"] },
         { label: "Өнгө", values: ["Зэс", "Хар мат", "Мөнгөлөг"] }
       ]
-    },
-    {
-      code: "H03",
-      id: "soap-sink-set",
-      cat: "home",
-      name: "Тавиур + хөвөн багц",
-      sub: "Soap holder set",
-      price: 42000, priceFrom: false, negotiable: false,
-      customizable: false,
-      status: "available",
-      img: "img/products/H03-soap-set.webp",
-      cut: "img/products/H03-soap-set-cut.webp",
-      gallery: ["img/gallery/soap-sink-sponge-life.webp"],
-      desc: "Бэлэн багц: угаалтуурын тавиур, хөвөн. Байгаагаараа зарагдана.",
-      specs: { "Багцад": "Тавиур + хөвөн", "Өнгөлгөө": "Зэс" },
-      options: []
     },
 
     /* ---------------- ХҮҮХДИЙН ТОГЛООМ (удахгүй) ---------------- */
