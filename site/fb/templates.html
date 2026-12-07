@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SOQ - Нэрж Гэр Ахуй — Facebook пост загвар</title>
+<style>
+@font-face{font-family:"Irina";src:url("../fonts/irina.woff2") format("woff2")}
+@font-face{font-family:"IsoMN";src:url("../fonts/isocpeur-mn.woff2") format("woff2")}
+@font-face{font-family:"IsoMN";src:url("../fonts/isocpeur-mn-italic.woff2") format("woff2");font-style:italic}
+@font-face{font-family:"Quadrat";src:url("../fonts/quadrat.woff2") format("woff2")}
+:root{--bg:#0a0a0a;--ink:#ece8e1;--muted:#7d7872;--accent:#d08a5e;--laser:#ff5a1f;--line:#262626;--d:"Irina","IsoMN";--b:"IsoMN"}
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:var(--ink);font-family:var(--b);letter-spacing:.01em}
+/* ---- editor UI ---- */
+.ui{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+.panel{padding:24px;border-right:1px solid #1c1c1c;display:flex;flex-direction:column;gap:16px;font-size:14px}
+.panel h1{font-family:var(--d);font-weight:400;font-size:22px;margin:0 0 6px}
+.panel label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.panel select,.panel input,.panel textarea{font:inherit;font-size:14px;text-transform:none;letter-spacing:0;background:#111;color:var(--ink);border:1px solid #2a2a2a;border-radius:6px;padding:9px}
+.panel .hint{color:var(--muted);font-size:12px;line-height:1.5}
+.panel code{color:var(--accent)}
+.stage{display:grid;place-items:center;padding:30px;overflow:hidden}
+.scaler{transform-origin:center}
+body.clean .ui{display:block}
+body.clean .panel{display:none}
+body.clean .stage{padding:0;display:block}
+body.clean .scaler{transform:none!important}
+
+/* ---- POST base ---- */
+.post{position:relative;width:1080px;height:1080px;background:var(--bg);overflow:hidden;font-family:var(--b)}
+.post.h1350{height:1350px}
+.post *{margin:0}
+.post .grain{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.brand{position:absolute;top:56px;left:64px;font-family:var(--d);font-size:40px;letter-spacing:.06em;text-transform:uppercase}
+.corner{position:absolute;top:58px;right:64px;font-size:20px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.corner b{font-weight:400;font-size:34px;letter-spacing:.08em;color:#000;background:var(--accent);padding:6px 14px;border-radius:8px;margin-right:8px}
+.foot{position:absolute;left:64px;right:64px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:26px}
+.phone{font-family:var(--d);font-size:58px;letter-spacing:.02em;line-height:1}
+.phone small{display:block;font-family:var(--b);font-size:18px;letter-spacing:.24em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.site{font-size:20px;color:var(--muted);letter-spacing:.12em;text-align:right}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:22px;letter-spacing:.16em;text-transform:uppercase;padding:12px 20px;border-radius:99px;line-height:1}
+.tag-c{background:var(--accent);color:#000}
+.tag-s{border:2px solid #333}
+.tag-n{border:2px dashed var(--accent);color:var(--accent)}
+.tag-soon{border:2px solid var(--laser);color:var(--laser)}
+.h{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.out{color:transparent;-webkit-text-stroke:2px #3a3a3a}
+.laser{height:2px;background:var(--laser);box-shadow:0 0 18px 3px rgba(255,90,31,.7)}
+
+/* T1 spotlight */
+.t-spot .img{position:absolute;left:0;right:0;top:130px;height:540px;background-size:cover;background-position:center}
+.h1350.t-spot .img{height:820px}
+.t-spot .info{position:absolute;left:64px;right:64px;bottom:190px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.t-spot .name{font-size:62px;max-width:640px}
+.t-spot .sub{font-size:20px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-top:14px}
+.t-spot .price{font-size:52px;text-align:right;white-space:nowrap}
+.t-spot .price small{display:block;font-size:18px;color:var(--accent);letter-spacing:.2em;text-transform:uppercase}
+.t-spot .tags{position:absolute;top:150px;left:64px;display:flex;gap:10px;z-index:2}
+
+/* T2 custom / CAD dims */
+.t-cad .big{position:absolute;top:150px;left:64px;font-size:120px}
+.t-cad .cut{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%)}
+.t-cad .cut img{display:block;max-width:560px;max-height:290px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.8))}
+.h1350.t-cad .cut{top:51%}
+.h1350.t-cad .cut img{max-width:740px;max-height:540px}
+.t-cad .dim{position:absolute;font-size:22px;color:var(--accent);letter-spacing:.06em;font-style:italic}
+.t-cad .dim::before{content:"";position:absolute;background:var(--accent)}
+.t-cad .dim.w{left:0;right:0;bottom:-40px;text-align:center;border-top:1px solid var(--accent);padding-top:10px}
+.t-cad .dim.h{top:0;bottom:0;right:-70px;writing-mode:vertical-rl;border-left:1px solid var(--accent);padding-left:10px;text-align:center}
+.t-cad .opts{position:absolute;left:64px;bottom:200px;display:flex;flex-wrap:wrap;gap:12px;max-width:952px}
+.t-cad .opt{border:1px solid #333;border-radius:99px;padding:12px 20px;font-size:22px}
+.t-cad .opt b{font-weight:400;color:var(--accent)}
+
+/* T3 A/B poll */
+.t-ab .q{position:absolute;top:150px;left:64px;right:64px;font-size:84px}
+.t-ab .cols{position:absolute;left:64px;right:64px;top:400px;bottom:200px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.h1350.t-ab .cols{top:460px}
+.t-ab .col{border:1px solid var(--line);border-radius:10px;position:relative;display:grid;place-items:center;overflow:hidden}
+.t-ab .col img{width:80%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.8))}
+.t-ab .col.small img{width:58%}
+.t-ab .lbl{position:absolute;top:22px;left:22px;font-family:var(--d);font-size:64px;color:var(--accent)}
+.t-ab .cap{position:absolute;bottom:22px;left:22px;right:22px;font-size:24px;text-align:center}
+.t-ab .react{position:absolute;bottom:22px;right:22px;font-size:20px;color:var(--muted)}
+
+/* T4 custom order process */
+.t-proc .img{position:absolute;left:0;right:0;top:130px;height:540px;background-size:cover;background-position:center}
+.h1350.t-proc .img{height:700px}
+.t-proc .h{position:absolute;left:64px;bottom:400px;font-size:90px}
+.h1350.t-proc .h{bottom:420px}
+.t-proc .steps{position:absolute;left:64px;right:64px;bottom:200px;display:grid;grid-template-columns:repeat(5,1fr)}
+.t-proc .steps div{border-top:2px solid #333;padding-top:16px;font-size:22px;position:relative}
+.t-proc .steps div:first-child::before{content:"";position:absolute;top:-2px;left:0;width:500%;height:2px;background:var(--laser);box-shadow:0 0 12px var(--laser)}
+.t-proc .steps b{display:block;font-weight:400;color:var(--accent);font-size:18px;letter-spacing:.2em;margin-bottom:6px}
+
+/* T5 coming soon */
+.t-soon .ttl{position:absolute;left:64px;right:64px;top:170px;font-size:170px;-webkit-text-stroke:2px #6a6a6a}
+.t-soon .art{position:absolute;left:50%;top:56%;width:640px;transform:translate(-50%,-50%);stroke:var(--ink);fill:none;stroke-width:1.4}
+.t-soon .lz{position:absolute;left:64px;right:64px;top:57%}
+.t-soon .nm{position:absolute;left:64px;bottom:200px;font-size:40px}
+.t-soon .nm small{display:block;font-size:22px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+
+/* T6 menu board */
+.t-menu .h{position:absolute;left:64px;top:150px;font-size:110px}
+.t-menu .list{position:absolute;left:64px;right:64px;top:320px;bottom:190px;display:flex;flex-direction:column}
+.t-menu .row{flex:1;display:grid;grid-template-columns:200px 1fr auto;gap:28px;align-items:center;border-top:1px solid var(--line)}
+.t-menu .row img{width:200px;aspect-ratio:1216/832;object-fit:cover;border-radius:6px}
+.t-menu .row .n{font-size:32px}
+.t-menu .row .n small{display:block;font-size:18px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.t-menu .row .p{font-size:32px;text-align:right;white-space:nowrap}
+.t-menu .row .p small{display:block;font-size:16px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.t-menu .lead{border-bottom:2px dotted #333;align-self:center}
+</style>
+</head>
+<body>
+<div class="ui">
+  <div class="panel">
+    <h1>SOQ · FB пост</h1>
+    <label>Загвар
+      <select id="t">
+        <option value="spot">1 · Бүтээгдэхүүн онцлох</option>
+        <option value="cad">2 · Өөрчлөх боломжтой (CAD хэмжээс)</option>
+        <option value="ab">3 · А эсвэл Б? (санал асуулга)</option>
+        <option value="proc">4 · Захиалгат · явц</option>
+        <option value="soon">5 · Тун удахгүй (тоглоом)</option>
+        <option value="menu">6 · Өнөөдрийн цэс</option>
+      </select>
+    </label>
+    <label>Бүтээгдэхүүн <select id="p"></select></label>
+    <label>Хэмжээ
+      <select id="s"><option value="1080">1080 × 1080 (дөрвөлжин)</option><option value="1350">1080 × 1350 (босоо, илүү харагдана)</option></select>
+    </label>
+    <label>Гарчиг (заавал биш) <input id="hl" placeholder="Автоматаар"></label>
+    <label>Фонт
+      <select id="f"><option value="irina">Irina</option><option value="iso">ISOCPEUR MON</option><option value="quadrat">Quadrat</option></select>
+    </label>
+    <p class="hint">PNG болгох: <code>tools/export_posts.ps1</code> ажиллуулна, эсвэл энэ холбоосыг нээгээд screenshot авна:<br><a id="cleanLink" style="color:var(--accent);word-break:break-all"></a></p>
+    <p class="hint">Тайлбар (caption) бичвэрүүд: <code>marketing/fb-captions.md</code></p>
+  </div>
+  <div class="stage"><div class="scaler" id="scaler"><div id="post"></div></div></div>
+</div>
+
+<script src="../js/products.js"></script>
+<script>
+const D = NERJ, C = D.config, $ = s => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+const fmt = n => n.toLocaleString("en-US") + C.currency;
+const ART = {
+  puzzle:`<svg class="art" viewBox="0 0 200 140"><path d="M20 30h50c0-14 20-14 20 0h50v35c14 0 14 20 0 20v35H90c0-14-20-14-20 0H20V85c14 0 14-20 0-20z"/><path d="M150 30l30-14v84l-30 20"/><path d="M20 30l30-14h100"/></svg>`,
+  knife:`<svg class="art" viewBox="0 0 220 120"><path d="M20 70c40-34 100-52 180-50-20 26-60 46-112 52z"/><path d="M88 72l-10 22c-4 8-14 12-24 10l-20-4c-8-2-10-10-4-16l18-18"/><circle cx="54" cy="88" r="9"/><path d="M70 60l40-10"/></svg>`,
+  ger:`<svg class="art" viewBox="0 0 200 140"><path d="M30 70l70-40 70 40"/><path d="M30 70v50h140V70"/><path d="M88 34h24"/><path d="M88 120V88h24v32"/><path d="M30 90l20 10 20-10 20 10M110 100l20-10 20 10 20-10"/></svg>`
+};
+const FONTS = { irina:['"Irina","IsoMN"','"IsoMN"'], iso:['"IsoMN"','"IsoMN"'], quadrat:['"Quadrat","IsoMN"','"IsoMN"'] };
+
+$("#p").innerHTML = D.products.map(p => `<option value="${p.id}">${p.code} · ${p.name}${p.status==="soon"?" (удахгүй)":""}</option>`).join("");
+["t","s","f"].forEach(k => { if (q.get(k)) $("#"+k).value = q.get(k); });
+if (q.get("p")) { const m = D.products.find(x => x.id === q.get("p") || x.code === q.get("p").toUpperCase()); if (m) $("#p").value = m.id; }
+if (q.get("hl")) $("#hl").value = q.get("hl");
+if (q.has("clean")) document.body.classList.add("clean");
+
+const priceTxt = p => p.status==="soon" ? "Тун удахгүй" : p.price==null ? "<small>Үнэ</small>Тохиролцоно" : (p.priceFrom?"<small>эхлэх үнэ</small>":p.negotiable?"<small>тохиролцоно</small>":"") + fmt(p.price) + (p.priceFrom?"-с":"");
+const tagTxt = p => p.status==="soon" ? `<span class="tag tag-soon">Тун удахгүй</span>` :
+  (p.customizable ? `<span class="tag tag-c">● Өөрчлөх боломжтой</span>` : `<span class="tag tag-s">Стандарт</span>`) + (p.price==null||p.negotiable ? `<span class="tag tag-n">Үнэ тохиролцоно</span>` : "");
+const foot = `<div class="foot"><div class="phone"><small>Захиалга · Утас</small>${C.phoneDisplay}</div><div class="site">${C.facebook ? C.facebook.replace(/^https?:\/\//,"") : C.brandLatin.toLowerCase()}<br>Таны хэмжээгээр</div></div>`;
+const head = (r) => { r = (r || "").replace(/^([HTC]\d\d)/, "<b>$1</b>"); return `<div class="grain"></div><div class="brand"><span style="color:var(--accent)">${C.brand}</span> <small style="font-family:var(--b);font-size:22px;letter-spacing:.04em;text-transform:none;color:var(--ink)">${C.brandSub}</small></div><div class="corner">${r}</div>`; };
+
+function render() {
+  const t = $("#t").value, s = $("#s").value, hl = $("#hl").value.trim();
+  let p = D.products.find(x => x.id === $("#p").value);
+  const [fd, fb] = FONTS[$("#f").value];
+  document.documentElement.style.setProperty("--d", fd); document.documentElement.style.setProperty("--b", fb);
+  // template/product compatibility
+  if (t === "soon" && p.status !== "soon") p = D.products.find(x => x.status === "soon");
+  if (t !== "soon" && t !== "menu" && p.status === "soon") p = D.products.find(x => x.status === "available");
+  const cat = D.categories.find(c => c.id === p.cat);
+  let html = "";
+  if (t === "spot") html = `${head(`${p.code} · ${cat.name}`)}
+    <div class="img" style="background-image:url('../${p.img}')"></div>
+    <div class="tags">${tagTxt(p)}</div>
+    <div class="info"><div><h2 class="h name">${hl || p.name}</h2><p class="sub">${p.sub||""}</p></div><div class="price">${priceTxt(p)}</div></div>${foot}`;
+  if (t === "cad") {
+    const o = (p.options||[]).slice(0,3);
+    html = `${head(`${p.code} · ${"Өөрчлөх боломжтой"}`)}
+    <h2 class="h big">${hl || "Таны<br><span class='out'>хэмжээгээр</span>"}</h2>
+    <div class="cut"><img src="../${p.cut}"><span class="dim w">A = таны хэмжээ</span><span class="dim h">B = таны хэмжээ</span></div>
+    <div class="opts">${o.map(x => `<span class="opt"><b>${x.label}:</b> ${x.values.slice(0,3).join(" / ")}</span>`).join("") || `<span class="opt">${p.name}</span>`}</div>${foot}`;
+  }
+  if (t === "ab") {
+    const o = (p.options||[])[0] || { label:"Хэмжээ", values:["Жижиг","Том"] };
+    html = `${head(`${p.code} · ${"Санал асуулга"}`)}
+    <h2 class="h q">${hl || o.label + "?"}<br><span class="out">А эсвэл Б</span></h2>
+    <div class="cols"><div class="col small"><span class="lbl">А</span><img src="../${p.cut}"><span class="cap">${o.values[0]}</span></div>
+    <div class="col"><span class="lbl">Б</span><img src="../${p.cut}"><span class="cap">${o.values[1]||o.values[0]}</span></div></div>${foot}`;
+  }
+  if (t === "proc") html = `${head(`${p.code} · ${"Захиалгат"}`)}
+    <div class="img" style="background-image:url('../${p.img}')"></div>
+    <h2 class="h">${hl || "Санаанаас<br>төмөр хүртэл"}</h2>
+    <div class="steps"><div><b>01</b>Санаа</div><div><b>02</b>Зураг</div><div><b>03</b>Үнэ</div><div><b>04</b>Лазер</div><div><b>05</b>Хүргэлт</div></div>${foot}`;
+  if (t === "soon") html = `${head(`${p.code} · ${"Хүүхдийн тоглоом"}`)}
+    <h2 class="h out ttl">${hl || "Тун<br>удахгүй"}</h2>
+    ${ART[p.art]||""}<div class="lz laser"></div>
+    <p class="h nm">${p.name}<small>${p.sub||""} · Дагаад хүлээгээрэй</small></p>${foot}`;
+  if (t === "menu") {
+    const items = D.products.filter(x => x.status === "available").slice(0, s==="1350"?5:4);
+    html = `${head("Цэс")}<h2 class="h">${hl || "Өнөөдрийн цэс"}</h2>
+    <div class="list">${items.map(x => `<div class="row"><img src="../${x.img}"><div class="n">${x.name}<small>${x.code} · ${x.customizable?"Өөрчлөх боломжтой":"Стандарт"}</small></div><div class="p">${priceTxt(x)}</div></div>`).join("")}</div>${foot}`;
+  }
+  const post = $("#post"); post.className = `post t-${t} ${s==="1350"?"h1350":""}`; post.innerHTML = html;
+  const params = new URLSearchParams({ t, p: p.id, s, f: $("#f").value, clean: 1 }); if (hl) params.set("hl", hl);
+  const url = location.href.split("?")[0] + "?" + params; const a = $("#cleanLink"); a.href = url; a.textContent = url;
+  fit();
+}
+function fit() {
+  if (document.body.classList.contains("clean")) return;
+  const st = document.querySelector(".stage"), post = $("#post");
+  const k = Math.min((st.clientWidth - 60) / 1080, (st.clientHeight - 60) / post.offsetHeight, 1);
+  $("#scaler").style.transform = `scale(${k})`;
+}
+document.querySelectorAll(".panel select,.panel input").forEach(e => e.addEventListener("input", render));
+addEventListener("resize", fit);
+document.fonts.ready.then(render); render();
+</script>
+</body>
+</html>
