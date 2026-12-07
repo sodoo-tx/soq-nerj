@@ -32,6 +32,9 @@ JOBS = {
     "C02-horse":        "nerj_cut_custom_horse_00001_.png",
     "C03-paw":          "nerj_cut_custom_paw_holes.png",
 }
+# Household products use the owner's ORIGINAL renders (assets/src/renders) as the main image.
+# For these only the transparent -cut.webp (used by FB templates) is written.
+KEEP_ORIGINAL = {"H01-soap-sink", "H01-soap-sink-2", "H02-soap-wall"}
 
 
 def fit(cut: Image.Image) -> Image.Image:
@@ -57,6 +60,11 @@ def main():
         rgb = ImageEnhance.Contrast(prod.convert("RGB")).enhance(1.06)
         prod = Image.merge("RGBA", (*rgb.split(), prod.getchannel("A")))
 
+        if slug in KEEP_ORIGINAL:
+            cutout = prod.copy(); cutout.thumbnail((900, 900), Image.LANCZOS)
+            cutout.save(OUT / f"{slug}-cut.webp", "WEBP", quality=90, method=6)
+            print("ok", slug, "(cutout only, original render kept)")
+            continue
         canvas = bg.copy()
         canvas.alpha_composite(shadow(prod.width))
         x, y = CENTER_X - prod.width // 2, BOTTOM_Y - prod.height

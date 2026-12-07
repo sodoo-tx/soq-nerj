@@ -51,7 +51,7 @@ window.NERJ = {
       status: "available",
       img: "img/products/H01-soap-sink.webp",
       cut: "img/products/H01-soap-sink-cut.webp",
-      gallery: ["img/products/H01-soap-sink-2.webp", "img/gallery/soap-sink-ledge.webp", "img/gallery/soap-sink-sponge-life.webp"],
+      gallery: ["img/products/H01-soap-sink-2.webp", "img/gallery/soap-sink-ledge.webp"],
       desc: "Угаалтуурын ирмэг дээр шууд суудаг, ус нь сувгаар урсаж гоожно. Өрөмдөх, наах шаардлагагүй.",
       specs: { "Материал": "Зэвэрдэггүй ган 1 мм", "Өнгөлгөө": "Зэс (брашлсан)", "Хэмжээ": "≈ 18 × 9 см" },
       options: [

@@ -197,14 +197,14 @@
   addEventListener("hashchange", route);
 
   /* ---------- hero: rotate featured products ---------- */
-  const featured = D.products.filter(p => p.cut && p.status === "available").slice(0, 3);
+  const featured = D.products.filter(p => p.img && p.cat === "home" && p.status === "available").slice(0, 3);
   if (featured.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let i = 0; const img = $("#heroImg");
     img.style.transition = "opacity .5s";
     setInterval(() => {
       i = (i + 1) % featured.length;
       img.style.opacity = 0;
-      setTimeout(() => { img.src = featured[i].cut; img.alt = featured[i].name; img.onload = () => img.style.opacity = 1; }, 500);
+      setTimeout(() => { img.src = featured[i].img; img.alt = featured[i].name; img.onload = () => img.style.opacity = 1; }, 500);
     }, 4500);
   }
 
