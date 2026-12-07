@@ -39,7 +39,7 @@ Repo: https://github.com/sodoo-tx/soq-nerj
 1. One-time: on GitHub open the repo, go to **Settings → Pages → Source**, and choose **GitHub Actions**.
 2. Every `git push` to `main` publishes `site/` automatically (`.github/workflows/pages.yml`).
 3. Live at **https://sodoo-tx.github.io/soq-nerj/**
-4. Product links for FB posts look like `https://sodoo-tx.github.io/soq-nerj/#p/soap-wall`
+4. Product links for FB posts look like `https://sodoo-tx.github.io/soq-nerj/#H02`
 5. After you change CSS/JS, bump `?v=` in `site/index.html` so phones load the new version.
 
 ## Add a new product
